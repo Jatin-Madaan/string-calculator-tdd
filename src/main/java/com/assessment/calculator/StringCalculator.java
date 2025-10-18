@@ -12,8 +12,8 @@ public class StringCalculator {
 			return ans;
 		}
 		
-		String[] nums = numbers.split(",");
+		String[] nums = numbers.split(",|\n");
 		
-		return Arrays.stream(nums).map(num -> Integer.parseInt(num)).reduce(0, (a, b) -> a + b);
+		return Arrays.stream(nums).filter(num -> num != null && !num.isEmpty()).map(num -> Integer.parseInt(num)).reduce(0, (a, b) -> a + b);
 	}
 }
