@@ -109,6 +109,22 @@ public class StringCalculatorTest {
 	public void testAddWithLongDelimiterAndSingleNumber() {
 	    assertEquals(5, new StringCalculator().add("//[***]\n5"));
 	}
+	
+	@Test
+	public void testAddWithTwoSingleCharacterDelimiters() {
+	    assertEquals(6, new StringCalculator().add("//[*][%]\n1*2%3"));
+	}
+
+	@Test
+	public void testAddWithThreeDifferentDelimiters() {
+	    assertEquals(10, new StringCalculator().add("//[+][*][%]\n2+3*5%0"));
+	}
+
+	@Test
+	public void testAddWithMultipleNumbersAndDelimiters() {
+	    assertEquals(15, new StringCalculator().add("//[;][,][.]\n3;4,5.3"));
+	}
+
 
 
 }

@@ -3,6 +3,7 @@ package com.assessment.calculator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -36,29 +37,21 @@ public class StringCalculator {
 	private String[] getDelimiter(String numbers) {
 		String delimiter = ",|\n"; 
 	    String nums = numbers;
-
-//	    if (numbers.startsWith("//")) {
-//	        int delimiterIndex = numbers.indexOf("\n");
-//	        delimiter = Pattern.quote(numbers.substring(2, delimiterIndex));
-//	        nums = numbers.substring(delimiterIndex + 1);
-//	        delimiter = delimiter + "|,|\n"; 
-//	    }
+	    
 	    if (numbers.startsWith("//")) {
 	        int newlineIndex = numbers.indexOf('\n');
+	        String delimiterSection = numbers.substring(2, newlineIndex);
+	        nums = numbers.substring(newlineIndex + 1);
 
-	        // Check for [delimiter] syntax
-	        if (numbers.charAt(2) == '[') {
-	            int endDelimiter = numbers.indexOf(']', 3);
-	            String customDelimiter = numbers.substring(3, endDelimiter);
-	            delimiter = Pattern.quote(customDelimiter);
-	            nums = numbers.substring(newlineIndex + 1);
-	            delimiter += "|,|\n"; // Support default delimiters too
-	        } else {
-	            // Supports "//;\n" style delimiters
-	            String customDelimiter = numbers.substring(2, newlineIndex);
-	            delimiter = Pattern.quote(customDelimiter) + "|,|\n";
-	            nums = numbers.substring(newlineIndex + 1);
+	        List<String> delimiters = new ArrayList<>();
+	        Matcher m = Pattern.compile("\\[(.*?)]").matcher(delimiterSection);
+	        while (m.find()) {
+	            delimiters.add(Pattern.quote(m.group(1)));
 	        }
+	        if (delimiters.isEmpty()) {
+	            delimiters.add(Pattern.quote(delimiterSection));
+	        }
+	        delimiter = String.join("|", delimiters) + "|,|\n"; 
 	    }
 		return new String[] { nums, delimiter };
 	}
