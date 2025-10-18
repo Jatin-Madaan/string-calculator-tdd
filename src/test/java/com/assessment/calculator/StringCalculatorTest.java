@@ -1,6 +1,7 @@
 package com.assessment.calculator;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 import org.junit.Test;
 
@@ -58,6 +59,55 @@ public class StringCalculatorTest {
 	@Test
 	public void returnsSumWithCustomDelimiterIncludingCommaAndNewLine() {
 	    assertEquals(10, new StringCalculator().add("//;\n1;2\n3,4"));
+	}
+	
+	@Test
+	public void testAddThrowsExceptionOnSingleNegativeNumber() {
+	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+	    	new StringCalculator().add("1,-2,3");
+	    });
+	    assertEquals("negative numbers not allowed -2", exception.getMessage());
+	}
+
+	@Test
+	public void testAddThrowsExceptionOnMultipleNegativeNumbers() {
+	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+	    	new StringCalculator().add("-1,2,-3");
+	    });
+	    assertEquals("negative numbers not allowed -1,-3", exception.getMessage());
+	}
+
+	@Test
+	public void testAddThrowsExceptionOnAllNegativeNumbers() {
+	    Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+	    	new StringCalculator().add("-1,-2,-3");
+	    });
+	    assertEquals("negative numbers not allowed -1,-2,-3", exception.getMessage());
+	}
+
+	@Test
+	public void testAddNoExceptionForNoNegatives() {
+	    assertEquals(6, new StringCalculator().add("1,2,3"));
+	}
+	@Test
+	public void testAddNumberGreaterThan1000ShouldeIgnored() {
+	    assertEquals(2, new StringCalculator().add("2,1001"));
+	}
+	
+	@Test
+	public void testAddWithLongDelimiter() {
+	    assertEquals(6, new StringCalculator().add("//[***]\n1***2***3"));
+	}
+
+
+	@Test
+	public void testAddWithLongDelimiterAndMixedNumbers() {
+	    assertEquals(12, new StringCalculator().add("//[!!!]\n2!!!4!!!6"));
+	}
+
+	@Test
+	public void testAddWithLongDelimiterAndSingleNumber() {
+	    assertEquals(5, new StringCalculator().add("//[***]\n5"));
 	}
 
 
