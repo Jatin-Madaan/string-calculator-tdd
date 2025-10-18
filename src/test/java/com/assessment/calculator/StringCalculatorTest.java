@@ -39,5 +39,26 @@ public class StringCalculatorTest {
 	public void returnsSumToHandlesLeadingAndTrailingNewLines() {
 	    assertEquals(6, new StringCalculator().add("\n1,2\n3\n"));
 	}
+	
+	@Test
+	public void returnsSumWithCustomSemicolonDelimiter() {
+	    assertEquals(3, new StringCalculator().add("//;\n1;2"));
+	}
+
+	@Test
+	public void returnsSumWithCustomPipeDelimiter() {
+	    assertEquals(6, new StringCalculator().add("//|\n1|2|3"));
+	}
+
+	@Test
+	public void returnsSumWithCustomHashDelimiter() {
+	    assertEquals(10, new StringCalculator().add("//#\n2#3#5"));
+	}
+
+	@Test
+	public void returnsSumWithCustomDelimiterIncludingCommaAndNewLine() {
+	    assertEquals(10, new StringCalculator().add("//;\n1;2\n3,4"));
+	}
+
 
 }
