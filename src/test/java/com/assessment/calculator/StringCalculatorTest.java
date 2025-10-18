@@ -14,4 +14,9 @@ public class StringCalculatorTest {
     public void returnsSumForSingleNumber() {
         assertEquals(1, new StringCalculator().add("1"));
     }
+	
+	@Test
+    public void returnsSumForTwoNumbers() {
+        assertEquals(3, new StringCalculator().add("1,2"));
+    }
 }

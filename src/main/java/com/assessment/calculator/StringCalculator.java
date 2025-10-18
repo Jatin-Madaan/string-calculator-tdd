@@ -1,5 +1,6 @@
 package com.assessment.calculator;
 
+import java.util.Arrays;
 
 public class StringCalculator {
 	public int add(String numbers) {
@@ -11,6 +12,8 @@ public class StringCalculator {
 			return ans;
 		}
 		
-		return 0;
+		String[] nums = numbers.split(",");
+		
+		return Arrays.stream(nums).map(num -> Integer.parseInt(num)).reduce(0, (a, b) -> a + b);
 	}
 }
